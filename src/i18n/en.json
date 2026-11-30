@@ -1,7 +1,8 @@
 {
   "nav": {
     "home": "Home",
-    "cv": "Resume"
+    "cv": "Resume",
+    "about": "About me"
   },
   "buttons": {
     "downloadPdf": "Download PDF",

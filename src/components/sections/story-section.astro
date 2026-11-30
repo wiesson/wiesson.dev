@@ -1,0 +1,100 @@
+---
+import Button from "$components/ui/button.astro";
+import { getLocalizedPath, type Locale } from "../../i18n";
+import { story } from "../../lib/about/story";
+
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = "de" } = Astro.props;
+const s = story[lang];
+---
+
+<section class="app-grid hero-section">
+  <article class="app-text-column">
+    <div class="space-y-6">
+      <h1 class="hero-title">{s.title}</h1>
+      <div class="hero-copy space-y-5">
+        {s.intro.map((text) => <p>{text}</p>)}
+      </div>
+    </div>
+  </article>
+</section>
+
+{
+  s.chapters.map((chapter) => (
+    <section class="app-grid py-8">
+      <div class="app-text-column">
+        <h2 class="section-heading mb-6">{chapter.title}</h2>
+        {chapter.text && (
+          <p class="mb-8 leading-relaxed cv-text-secondary">{chapter.text}</p>
+        )}
+        <div class="space-y-6 text-sm">
+          {chapter.stations.map((station) => (
+            <div class="flex flex-col gap-1 sm:flex-row sm:gap-4">
+              <div class="shrink-0 sm:w-32 cv-text-meta">{station.years}</div>
+              <div class="min-w-0 space-y-1">
+                <h3 class="cv-text-primary font-medium">{station.title}</h3>
+                <p class="leading-relaxed cv-text-secondary">{station.text}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))
+}
+
+<section class="app-grid py-8">
+  <div class="app-text-column">
+    <h2 class="section-heading mb-6">{s.design.title}</h2>
+    <p class="leading-relaxed cv-text-secondary">{s.design.text}</p>
+    <a
+      href={s.design.link.href}
+      target="_blank"
+      rel="noopener"
+      class="mt-4 text-foreground link-underline inline-flex items-center gap-1 text-sm font-medium"
+    >
+      {s.design.link.label}
+      <span aria-hidden="true">→</span>
+    </a>
+  </div>
+</section>
+
+<section class="app-grid py-8">
+  <div class="app-text-column">
+    <h2 class="section-heading mb-6">{s.offersTitle}</h2>
+    <div class="grid gap-x-8 gap-y-6 text-sm sm:grid-cols-2">
+      {
+        s.offers.map((offer) => (
+          <div class="space-y-1">
+            <h3 class="cv-text-primary font-medium">{offer.title}</h3>
+            <p class="leading-relaxed cv-text-secondary">{offer.text}</p>
+            {offer.link && (
+              <a
+                href={offer.link.href}
+                target="_blank"
+                rel="noopener"
+                class="text-foreground link-underline inline-flex items-center gap-1 font-medium"
+              >
+                {offer.link.label}
+                <span aria-hidden="true">→</span>
+              </a>
+            )}
+          </div>
+        ))
+      }
+    </div>
+    <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
+      <Button href={s.request.href} size="lg">{s.request.label}</Button>
+      <a
+        href={getLocalizedPath("cv", lang)}
+        class="text-foreground link-underline inline-flex items-center gap-1 text-sm font-medium"
+      >
+        {s.cvLabel}
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</section>

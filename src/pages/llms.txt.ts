@@ -76,6 +76,7 @@ export const GET: APIRoute = async () => {
     "",
     `- [CV (Markdown, deutsch)](${SITE}/cv/llm/de.md): vollständige Projekthistorie, Konditionen, Nein-Liste`,
     `- [CV (Markdown, English)](${SITE}/cv/llm/en.md): same, in English`,
+    `- [Über mich](${SITE}/about): der Weg hinter dem Lebenslauf, auch auf Englisch unter ${SITE}/en/about`,
     "",
     `## ${brief.termsHeading}`,
     "",

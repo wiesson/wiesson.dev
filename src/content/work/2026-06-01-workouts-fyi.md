@@ -12,7 +12,7 @@ tasks:
   - Entwicklung einer plattformübergreifenden Fitness-App für Web und iOS
   - Generierung personalisierter Trainingszirkel auf Basis von Equipment, Trainingszielen und Tagesform
   - Aufbau einer synchronisierten Produktplattform mit Authentifizierung, Trainingshistorie und geräteübergreifender Nutzung
-  - Partner-Angebot: Trainingsseiten in Name und Farbe von Hotels, Firmen und Studios, ohne Konto und ohne App Store
+  - "Partner-Angebot: Trainingsseiten in Name und Farbe von Hotels, Firmen und Studios, ohne Konto und ohne App Store"
 technologies:
   - TanStack Start
   - React

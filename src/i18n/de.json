@@ -1,7 +1,8 @@
 {
   "nav": {
     "home": "Start",
-    "cv": "Lebenslauf"
+    "cv": "Lebenslauf",
+    "about": "Über mich"
   },
   "buttons": {
     "downloadPdf": "PDF herunterladen",

@@ -1,0 +1,19 @@
+---
+import BaseLayout from "$layouts/base-layout.astro";
+import StorySection from "$components/sections/story-section.astro";
+import { getTranslations } from "../../../i18n";
+import { story } from "../../../lib/about/story";
+
+const lang = "en";
+const t = getTranslations(lang);
+---
+
+<BaseLayout
+  lang={lang}
+  headerType="page"
+  pageTitle={t.nav.about}
+  title={story[lang].metaTitle}
+  description={story[lang].metaDescription}
+>
+  <StorySection lang={lang} />
+</BaseLayout>
