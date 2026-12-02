@@ -1,6 +1,6 @@
 ---
 company: Arne Wiese
-project: maklerupdate.de
+project: immo.fyi (formerly maklerupdate.de)
 position:
 location:
 from: 2025-05-01
