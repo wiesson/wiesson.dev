@@ -7,8 +7,6 @@ import SiteFooter from "$components/layout/site-footer.astro";
 import { getTranslations } from "../i18n";
 import type { Locale } from "../i18n";
 
-const isProd = import.meta.env.PROD;
-
 type HeaderType = "nav" | "page" | "none";
 
 interface Props {
@@ -17,6 +15,8 @@ interface Props {
   pageTitle?: string;
   title?: string;
   description?: string;
+  /** Seitentitel im Kopf als h1, wenn die Seite selbst keine hat (Lebenslauf). */
+  pageTitleHeading?: boolean;
 }
 
 const {
@@ -25,6 +25,7 @@ const {
   pageTitle = "",
   title,
   description,
+  pageTitleHeading = false,
 } = Astro.props;
 const t = getTranslations(lang);
 const metaTitle = title ?? t.meta.title;
@@ -47,6 +48,8 @@ const metaDescription = description ?? t.meta.description;
     <title>{metaTitle}</title>
     <meta name="description" content={metaDescription} />
     <link rel="canonical" href={canonical.href} />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" hreflang="de" href={alternates.de} />
     <link rel="alternate" hreflang="en" href={alternates.en} />
     <link rel="alternate" hreflang="x-default" href={alternates.de} />
@@ -63,14 +66,12 @@ const metaDescription = description ?? t.meta.description;
   </head>
   <body>
     {headerType === "nav" && <SiteNav lang={lang} />}
-    {headerType === "page" && <PageHeader lang={lang} title={pageTitle} />}
+    {headerType === "page" && <PageHeader lang={lang} title={pageTitle} heading={pageTitleHeading} />}
 
     <main class="space-y-8 md:space-y-16">
       <slot />
     </main>
 
     <SiteFooter lang={lang} currentPath={path} />
-
-    {isProd && <script data-domain="arnewiese.de" src="/js/script.js" />}
   </body>
 </html>
