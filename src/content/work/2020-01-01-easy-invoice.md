@@ -8,7 +8,7 @@ to: now
 type: side
 projectType: project
 url: https://getkontor.app
-intro: "Seit 2020 genutztes persönliches Rechnungstool – 2025 rebranded zu Kontor (kein guter Domain-Name für 'Easy Invoice' verfügbar, 'Kontor' klingt vertrauenswürdig). Vollständige Rechnungsverwaltung mit Ausgabenverfolgung und Team-Kollaboration für deutsche Freelancer und Kleinunternehmer, 8€/Monat"
+intro: "Seit 2020 genutztes persönliches Rechnungstool – 2025 rebranded zu Kontor (kein guter Domain-Name für 'Easy Invoice' verfügbar, 'Kontor' klingt vertrauenswürdig). Vollständige Rechnungsverwaltung mit Ausgabenverfolgung und Team-Kollaboration für deutsche Freelancer und Kleinunternehmer, 49 €/Monat"
 tasks:
   - "Evolution eines persönlichen Tools über 5 Jahre: vom einfachen Invoice-Generator zur vollwertigen SaaS-Plattform mit mehreren Tech-Stack-Iterationen (zuletzt TanStack Router + Convex + shadcn/ui)"
   - "Entwicklung einer vollständigen Rechnungsplattform mit Invoice-Editor (Positionen, Steuersätze, Rabatte), automatischer Nummernvergabe, Status-Tracking (Entwurf/Gesendet/Bezahlt/Überfällig) und PDF-Export"
