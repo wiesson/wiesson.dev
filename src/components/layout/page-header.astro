@@ -6,9 +6,12 @@ interface Props {
   title?: string;
   backHref?: string;
   backLabel?: string;
+  /** Titel als h1 statt als Text. */
+  heading?: boolean;
 }
 
-const { lang = "de", title = "", backHref = "/", backLabel } = Astro.props;
+const { lang = "de", title = "", backHref = "/", backLabel, heading = false } = Astro.props;
+const TitleTag = heading ? "h1" : "span";
 
 const t = getTranslations(lang);
 const displayBackLabel = backLabel || t.nav.home;
@@ -25,7 +28,7 @@ const displayBackLabel = backLabel || t.nav.home;
         <span>{displayBackLabel}</span>
       </a>
       {title && <span class="cv-text-meta">·</span>}
-      {title && <span class="text-sm font-medium">{title}</span>}
+      {title && <TitleTag class="text-sm font-medium">{title}</TitleTag>}
     </div>
   </div>
 </header>
