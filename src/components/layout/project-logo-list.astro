@@ -1,6 +1,7 @@
 ---
-const items = [
-  { class: "h-6", src: "tourvy.svg", href: "https://www.tourvy.de" },
+// href fehlt, wenn die Seite des Kunden nicht mehr erreichbar ist: Das Logo bleibt, ohne Link.
+const items: { class: string; src: string; href?: string }[] = [
+  { class: "h-6", src: "tourvy.svg", href: "https://tourvy.com" },
   { class: "h-6", src: "douglas.svg", href: "https://www.douglas.de" },
   { class: "h-6", src: "frontnow.svg", href: "https://www.frontnow.com" },
   {
@@ -31,11 +32,7 @@ const items = [
     src: "84rooms.svg",
     href: "https://www.84rooms.com",
   },
-  {
-    class: "h-7",
-    src: "juts.svg",
-    href: "https://www.juts.ch",
-  },
+  { class: "h-7", src: "juts.svg" },
   {
     class: "h-7",
     src: "tigev.svg",
@@ -47,21 +44,31 @@ const items = [
 <!-- Horizontal scroll on mobile, grid on desktop -->
 <div class="logo-scroll-container relative">
   <div class="flex md:grid md:grid-cols-4 gap-2 overflow-x-auto md:overflow-visible pb-2 md:pb-0 scroll-smooth snap-x snap-mandatory md:snap-none">
-    {items.map((item) => (
-      <a
-        href={item.href + "?ref=arnewiese.de"}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="group shrink-0 w-28 md:w-auto snap-start bg-muted rounded-lg flex items-center justify-center h-20 px-3 border border-transparent card-hover"
-      >
-        <img
-          src={`/assets/customers/${item.src}`}
-          alt={item.src.replace(".svg", "")}
-          class="block max-h-8 max-w-full w-auto object-contain transition duration-300 ease-out group-hover:scale-105"
-          loading="lazy"
-        />
-      </a>
-    ))}
+    {items.map((item) => {
+      const Tag = item.href ? "a" : "div";
+      const link = item.href
+        ? { href: `${item.href}?ref=arnewiese.de`, target: "_blank", rel: "noopener noreferrer" }
+        : {};
+      return (
+        <Tag
+          {...link}
+          class:list={[
+            "group shrink-0 w-28 md:w-auto snap-start bg-muted rounded-lg flex items-center justify-center h-20 px-3 border border-transparent",
+            item.href && "card-hover",
+          ]}
+        >
+          <img
+            src={`/assets/customers/${item.src}`}
+            alt={item.src.replace(".svg", "")}
+            class:list={[
+              "block max-h-8 max-w-full w-auto object-contain transition duration-300 ease-out",
+              item.href && "group-hover:scale-105",
+            ]}
+            loading="lazy"
+          />
+        </Tag>
+      );
+    })}
   </div>
 </div>
 
