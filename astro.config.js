@@ -3,10 +3,13 @@ import tailwind from "@tailwindcss/vite";
 import { fileURLToPath } from "url";
 
 export default defineConfig({
-  // Kanonischer Host. wiesson.dev liefert dieselbe Seite aus; ohne
-  // canonical-Tag konkurrieren beide Domains um dieselben Inhalte.
+  // Kanonischer Host; die canonical-Tags zeigen immer hierher.
   site: "https://www.arnewiese.de",
   output: "static",
+  // Adressen ohne Schrägstrich am Ende: /about statt /about/. Der Build legt dafür about.html an,
+  // Cloudflare liefert sie unter /about aus (wrangler.toml, html_handling).
+  trailingSlash: "never",
+  build: { format: "file" },
   i18n: {
     defaultLocale: "de",
     locales: ["de", "en"],

@@ -3,3 +3,5 @@ compatibility_date = "2026-03-01"
 
 [assets]
 directory = "./dist"
+# /about statt /about/ (passt zu build.format "file" in astro.config.js)
+html_handling = "drop-trailing-slash"

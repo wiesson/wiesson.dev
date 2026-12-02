@@ -28,7 +28,16 @@ const {
 } = Astro.props;
 const t = getTranslations(lang);
 const metaTitle = title ?? t.meta.title;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+// Ohne Schrägstrich am Ende und ohne .html (build.format "file"): /about, /en/cv, /.
+const path =
+  Astro.url.pathname.replace(/\.html$/, "").replace(/\/index$/, "").replace(/\/$/, "") || "/";
+const canonical = new URL(path, Astro.site);
+// Jede Seite gibt es auf Deutsch und unter /en auf Englisch.
+const dePath = path === "/en" ? "/" : path.replace(/^\/en\//, "/");
+const alternates = {
+  de: new URL(dePath, Astro.site).href,
+  en: new URL(dePath === "/" ? "/en" : `/en${dePath}`, Astro.site).href,
+};
 const metaDescription = description ?? t.meta.description;
 ---
 
@@ -38,6 +47,9 @@ const metaDescription = description ?? t.meta.description;
     <title>{metaTitle}</title>
     <meta name="description" content={metaDescription} />
     <link rel="canonical" href={canonical.href} />
+    <link rel="alternate" hreflang="de" href={alternates.de} />
+    <link rel="alternate" hreflang="en" href={alternates.en} />
+    <link rel="alternate" hreflang="x-default" href={alternates.de} />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
@@ -57,7 +69,7 @@ const metaDescription = description ?? t.meta.description;
       <slot />
     </main>
 
-    <SiteFooter lang={lang} currentPath={Astro.url.pathname} />
+    <SiteFooter lang={lang} currentPath={path} />
 
     {isProd && <script data-domain="arnewiese.de" src="/js/script.js" />}
   </body>

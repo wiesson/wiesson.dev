@@ -53,14 +53,14 @@ export function getLocaleFromUrl(url: URL): Locale {
 }
 
 /**
- * Get localized path
+ * Get localized path, without a trailing slash: "/" -> "/en", "cv" -> "/en/cv"
  */
 export function getLocalizedPath(path: string, locale: Locale): string {
   // Remove leading slash
   const cleanPath = path.replace(/^\//, "");
 
   if (locale === "en") {
-    return `/en/${cleanPath}`;
+    return cleanPath ? `/en/${cleanPath}` : "/en";
   }
 
   return `/${cleanPath}`;
